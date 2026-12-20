@@ -70,4 +70,330 @@ function setGenre(g,b){genre=g;document.querySelectorAll(".chip").forEach(x=>x.c
 document.getElementById("search").addEventListener("input",renderCatalog);
 renderGrid("popular",anime.slice(0,5));renderCatalog();
 </script>
+</body></html><!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090910">
+<title>EZZ ANIME — аниме рядом</title>
+<style>
+:root{--bg:#090910;--panel:#12121d;--panel2:#191927;--text:#f4f2ff;--muted:#a5a2b8;--accent:#a855f7;--pink:#ec4899;--line:#29283a;--good:#42d6a4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#352052 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:0 20px}.top{position:sticky;top:0;z-index:5;background:#090910eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:68px;display:flex;align-items:center;gap:24px}.logo{font-weight:950;letter-spacing:1px;font-size:23px;background:linear-gradient(90deg,#c084fc,#f472b6);color:transparent;background-clip:text;white-space:nowrap}.links{display:flex;gap:18px;flex:1}.links button,.profilebtn{border:0;background:none;color:var(--muted);padding:8px 0}.links button.active,.links button:hover{color:white}.profilebtn{border:1px solid var(--line);border-radius:12px;padding:8px 13px}.hero{margin:28px 0 34px;min-height:320px;border:1px solid #ffffff20;border-radius:26px;overflow:hidden;position:relative;background:linear-gradient(90deg,#11101bd9 0%,#11101b99 55%,#11101b22),url('https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1600&q=85') center/cover}.heroText{padding:42px;max-width:610px}.eyebrow{color:#d8a7ff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.04;margin:12px 0}.hero p{color:#d2cede;max-width:480px}.primary,.secondary,.chip{border:0;border-radius:12px;padding:11px 16px;font-weight:750}.primary{background:linear-gradient(100deg,var(--accent),var(--pink));color:white}.secondary{background:var(--panel2);color:white;border:1px solid var(--line)}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 14px}.sectionhead h2{margin:0;font-size:22px}.muted{color:var(--muted)}.searchrow{display:flex;gap:10px;margin:18px 0}.searchrow input,.field{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 14px;color:white;outline:none}.searchrow input:focus,.field:focus{border-color:var(--accent)}.filters{display:flex;gap:8px;overflow:auto;padding-bottom:5px}.chip{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:7px 12px}.chip.active{background:#572b78;color:white;border-color:#9b59ce}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s;cursor:pointer}.card:hover{transform:translateY(-3px);border-color:#8750b2}.poster{height:220px;background:#242033;position:relative}.poster img{width:100%;height:100%;object-fit:cover;display:block}.rating{position:absolute;top:9px;left:9px;background:#090910d9;padding:4px 8px;border-radius:8px;font-size:12px}.fav{position:absolute;right:9px;top:8px;border:0;border-radius:50%;width:34px;height:34px;background:#090910d9;color:white;font-size:18px}.cardbody{padding:11px}.cardbody b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cardbody small{color:var(--muted)}.empty{padding:35px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}.view{display:none}.view.active{display:block}.detail{display:grid;grid-template-columns:250px 1fr;gap:24px;margin:25px 0}.detail img{width:100%;border-radius:17px}.detail h1{margin:5px 0}.pill{display:inline-block;background:#282039;color:#dcb9ff;border-radius:20px;padding:4px 10px;margin:3px;font-size:12px}.episode{display:inline-flex;align-items:center;gap:6px;margin:4px;padding:9px 13px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:white;transition:.15s;font-size:14px}.episode.watched{background:#183a32;border-color:var(--good);color:#b7ffe6}.episode.movie{width:100%;justify-content:space-between;margin:6px 0;padding:12px 15px;text-align:left}.box{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:16px;margin:14px 0}.comment{border-top:1px solid var(--line);padding:12px 0}.comment strong{color:#d8a7ff}.comment p{margin:4px 0}.formrow{display:flex;gap:9px;margin:10px 0}.formrow>*{flex:1}.footer{border-top:1px solid var(--line);margin-top:55px;padding:25px 0;color:var(--muted);font-size:12px}.mobilebar{display:none}
+/* Вкладки сезонов и фильмов */
+.tabs-row{display:flex;gap:8px;overflow:auto;padding-bottom:6px;margin-bottom:12px}.tab-btn{white-space:nowrap;border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;transition:.15s}.tab-btn.active{background:linear-gradient(100deg,var(--accent),var(--pink));border-color:transparent;color:#fff}.season-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:13px;color:var(--muted)}.progress-bar{width:100%;height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-bottom:14px}.progress-bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--good));transition:width .25s ease}
+/* Toast-уведомления и модальное окно */
+.ezz-toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,16px);background:#1b1726;color:#fff;border:1px solid rgba(255,255,255,.16);padding:11px 18px;border-radius:12px;font-size:14px;box-shadow:0 10px 28px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:9999;max-width:calc(100% - 32px);text-align:center}.ezz-toast.is-visible{opacity:1;transform:translate(-50%,0)}
+.ezz-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:10000}.ezz-modal-backdrop.is-open{display:flex}.ezz-modal{width:100%;max-width:380px;background:#171320;color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:22px;box-shadow:0 18px 44px rgba(0,0,0,.65)}.ezz-modal__title{margin:0 0 8px;font-size:18px}.ezz-modal__text{margin:0 0 18px;font-size:14px;line-height:1.45;color:#cfc8de}.ezz-modal__actions{display:flex;gap:10px;justify-content:flex-end}.ezz-btn{border:0;border-radius:11px;padding:10px 15px;font-size:14px;font-weight:700;cursor:pointer}.ezz-btn--ghost{background:rgba(255,255,255,.09);color:#fff}.ezz-btn--danger{background:#e11d48;color:#fff}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:190px}.links{gap:10px}.heroText{padding:32px}}
+@media(max-width:560px){.wrap{padding:0 14px}.nav{height:60px;gap:12px}.links{display:none}.profilebtn{margin-left:auto}.hero{min-height:280px}.heroText{padding:25px 20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.poster{height:185px}.detail{grid-template-columns:110px 1fr;gap:15px}.detail img{position:sticky;top:80px}.sectionhead h2{font-size:19px}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#11111cf2;border-top:1px solid var(--line);z-index:6;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom))}.mobilebar button{background:none;border:0;color:var(--muted);font-size:11px}.mobilebar button span{display:block;font-size:18px}.footer{margin-bottom:65px}.formrow{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+<div class="logo">EZZ ANIME</div>
+<nav class="links"><button class="active" data-page="home">Главная</button><button data-page="catalog">Каталог</button><button data-page="favorites">Избранное</button><button data-page="history">История</button></nav>
+<button class="profilebtn" data-page="profile">👤 Профиль</button>
+</div></header>
+<main class="wrap">
+<section id="home" class="view active">
+<div class="hero"><div class="heroText"><div class="eyebrow">Твоя следующая история начинается здесь</div><h1>Мир аниме.<br>Без границ.</h1><p>Открывай новые вселенные, собирай любимые тайтлы и возвращайся к просмотру в любой момент.</p><button class="primary" onclick="go('catalog')">Открыть каталог →</button></div></div>
+<div class="sectionhead"><h2>Популярное сегодня</h2><button class="secondary" onclick="go('catalog')">Весь каталог</button></div><div id="popular" class="grid"></div>
+</section>
+<section id="catalog" class="view">
+<div class="sectionhead"><h2>Каталог аниме</h2><span class="muted" id="count"></span></div>
+<div class="searchrow"><input id="search" placeholder="🔎 Найти аниме..." autocomplete="off"></div><div class="filters" id="filters"></div><div id="catalogGrid" class="grid" style="margin-top:16px"></div>
+</section>
+<section id="favorites" class="view"><div class="sectionhead"><h2>Избранное</h2></div><div id="favoritesGrid" class="grid"></div></section>
+<section id="history" class="view"><div class="sectionhead"><h2>История просмотра</h2><button class="secondary" onclick="askClearHistory()">Очистить</button></div><div id="historyGrid" class="grid"></div></section>
+<section id="profile" class="view"><div class="sectionhead"><h2>Личный кабинет</h2></div><div class="box"><h3>Твой профиль</h3><p class="muted">Локальный профиль на этом устройстве. Регистрация на сервере пока не подключена.</p><label>Имя пользователя</label><div class="formrow"><input class="field" id="username" placeholder="Например, Ezz"><button class="primary" onclick="saveName()">Сохранить</button></div><p id="savedName" class="muted"></p><p>❤️ В избранном: <b id="favCount">0</b> · 🕘 В истории: <b id="histCount">0</b></p></div></section>
+<section id="detail" class="view"><button class="secondary" onclick="go('catalog')">← Назад в каталог</button><div id="detailContent"></div></section>
+</main>
+<footer class="wrap footer">EZZ ANIME · Фанатский каталог. Изображения загружаются из внешних источников. Видео и эпизоды не размещаются на этом сайте.</footer>
+<nav class="mobilebar"><button onclick="go('home')"><span>⌂</span>Главная</button><button onclick="go('catalog')"><span>▦</span>Каталог</button><button onclick="go('favorites')"><span>♡</span>Избранное</button><button onclick="go('history')"><span>◷</span>История</button><button onclick="go('profile')"><span>♙</span>Профиль</button></nav>
+<script>
+const anime=[
+{
+  id:1,title:"Атака титанов",en:"Attack on Titan",year:2013,genre:["Экшен","Драма","Фэнтези"],rating:"9.1",status:"Завершён",
+  desc:"За огромными стенами человечество пытается выжить в мире, где на людей охотятся гигантские титаны. История о свободе, выборе и цене правды.",
+  img:"https://cdn.myanimelist.net/images/anime/10/47347.jpg",
+  seasons:[
+    {name:"Сезон 1",episodes:25},
+    {name:"Сезон 2",episodes:12},
+    {name:"Сезон 3",episodes:22},
+    {name:"Сезон 4 (Финал)",episodes:28}
+  ],
+  movies:[
+    {title:"Хроники",year:2020},
+    {title:"Последняя атака",year:2024}
+  ]
+},
+{
+  id:2,title:"Ван-Пис",en:"One Piece",year:1999,genre:["Приключения","Комедия","Экшен"],rating:"9.0",status:"Выходит",
+  desc:"Монки Д. Луффи отправляется в большое путешествие, чтобы найти легендарное сокровище и стать королём пиратов.",
+  img:"https://cdn.myanimelist.net/images/anime/6/73245.jpg",
+  seasons:[
+    {name:"Ист Блю (1–61)",episodes:61},
+    {name:"Алабаста (62–130)",episodes:69},
+    {name:"Скайпия (131–195)",episodes:65},
+    {name:"Уотер 7 (196–325)",episodes:130},
+    {name:"Эггхед (1086–1122)",episodes:37}
+  ],
+  movies:[
+    {title:"Ван-Пис: Золотой фильм",year:2016},
+    {title:"Ван-Пис: Стампид",year:2019},
+    {title:"Ван-Пис: Красный",year:2022}
+  ]
+},
+{
+  id:3,title:"Клинок, рассекающий демонов",en:"Demon Slayer",year:2019,genre:["Экшен","Фэнтези"],rating:"8.7",status:"Выходит",
+  desc:"Тандзиро вступает в отряд охотников на демонов, чтобы спасти сестру и отомстить за семью.",
+  img:"https://cdn.myanimelist.net/images/anime/1286/99889.jpg",
+  seasons:[
+    {name:"Сезон 1",episodes:26},
+    {name:"Сезон 2 (Поезд + Квартал)",episodes:18},
+    {name:"Сезон 3 (Деревня кузнецов)",episodes:11},
+    {name:"Сезон 4 (Тренировка столпов)",episodes:8}
+  ],
+  movies:[
+    {title:"Бесконечный поезд",year:2020},
+    {title:"Деревня кузнецов (спецпоказ)",year:2023}
+  ]
+},
+{
+  id:4,title:"Магическая битва",en:"Jujutsu Kaisen",year:2020,genre:["Экшен","Сверхъестественное"],rating:"8.6",status:"Выходит",
+  desc:"Юдзи Итадори оказывается в мире проклятий и магов после встречи с опасным артефактом.",
+  img:"https://cdn.myanimelist.net/images/anime/1171/109222.jpg",
+  seasons:[
+    {name:"Сезон 1",episodes:24},
+    {name:"Сезон 2",episodes:23}
+  ],
+  movies:[
+    {title:"Магическая битва 0",year:2021}
+  ]
+},
+{
+  id:5,title:"Твоё имя",en:"Your Name",year:2016,genre:["Романтика","Драма","Фэнтези"],rating:"8.8",status:"Фильм",
+  desc:"Двое подростков загадочным образом начинают меняться телами и пытаются найти друг друга.",
+  img:"https://cdn.myanimelist.net/images/anime/5/87048.jpg",
+  seasons:[],
+  movies:[
+    {title:"Твоё имя",year:2016}
+  ]
+},
+{
+  id:6,title:"Врата Штейна",en:"Steins;Gate",year:2011,genre:["Фантастика","Триллер"],rating:"9.0",status:"Завершён",
+  desc:"Компания друзей случайно обнаруживает способ отправлять сообщения в прошлое. Каждое изменение имеет последствия.",
+  img:"https://cdn.myanimelist.net/images/anime/5/73199.jpg",
+  seasons:[
+    {name:"Сезон 1",episodes:24},
+    {name:"Врата Штейна 0",episodes:23}
+  ],
+  movies:[
+    {title:"Зона загрузки дежавю",year:2013}
+  ]
+},
+{
+  id:7,title:"Хантер х Хантер",en:"Hunter x Hunter",year:2011,genre:["Приключения","Экшен"],rating:"9.0",status:"Завершён",
+  desc:"Гон отправляется на экзамен охотников, чтобы найти отца и открыть огромный мир приключений.",
+  img:"https://cdn.myanimelist.net/images/anime/11/33657.jpg",
+  seasons:[
+    {name:"Экзамен охотников",episodes:26},
+    {name:"Небесная арена",episodes:12},
+    {name:"Йоркнью-Сити",episodes:20},
+    {name:"Остров жадности",episodes:17},
+    {name:"Муравьи-химеры",episodes:61},
+    {name:"Выборы председателя",episodes:12}
+  ],
+  movies:[
+    {title:"Фантомная труппа",year:2013},
+    {title:"Последняя миссия",year:2013}
+  ]
+},
+{
+  id:8,title:"Тетрадь смерти",en:"Death Note",year:2006,genre:["Триллер","Сверхъестественное"],rating:"8.6",status:"Завершён",
+  desc:"Школьник находит тетрадь, позволяющую убивать людей, записав их имена. Начинается интеллектуальная дуэль.",
+  img:"https://cdn.myanimelist.net/images/anime/9/9453.jpg",
+  seasons:[
+    {name:"Сезон 1",episodes:37}
+  ],
+  movies:[]
+},
+{
+  id:9,title:"Мой геройский университет",en:"My Hero Academia",year:2016,genre:["Экшен","Комедия"],rating:"8.0",status:"Завершён",
+  desc:"В мире, где почти у каждого есть суперспособность, парень без причуды мечтает стать героем.",
+  img:"https://cdn.myanimelist.net/images/anime/10/78745.jpg",
+  seasons:[
+    {name:"Сезон 1",episodes:13},
+    {name:"Сезон 2",episodes:25},
+    {name:"Сезон 3",episodes:25},
+    {name:"Сезон 4",episodes:25},
+    {name:"Сезон 5",episodes:25},
+    {name:"Сезон 6",episodes:25},
+    {name:"Сезон 7",episodes:21}
+  ],
+  movies:[
+    {title:"Два героя",year:2018},
+    {title:"Восхождение героев",year:2019},
+    {title:"Миссия мировых героев",year:2021},
+    {title:"Ты следующий",year:2024}
+  ]
+},
+{
+  id:10,title:"Унесённые призраками",en:"Spirited Away",year:2001,genre:["Фэнтези","Приключения"],rating:"8.8",status:"Фильм",
+  desc:"Девочка попадает в загадочный мир духов и должна найти способ вернуть родителей и вернуться домой.",
+  img:"https://cdn.myanimelist.net/images/anime/6/79597.jpg",
+  seasons:[],
+  movies:[
+    {title:"Унесённые призраками",year:2001}
+  ]
+}
+];
+
+const get=(k,d=[])=>{try{return JSON.parse(localStorage.getItem("ezz_"+k))??d}catch{return d}},set=(k,v)=>localStorage.setItem("ezz_"+k,JSON.stringify(v));
+// Сбрасываем старый формат ложных просмотров
+localStorage.removeItem("ezz_episodes");
+
+let favorites=get("favorites"),history=get("history"),watched=get("watched_v3",{}),genre="Все",current=1,activeTab="seasons",activeSeason=0,toastTimer=null;
+
+function totalEps(a){return (a.seasons||[]).reduce((sum,s)=>sum+s.episodes,0)}
+function showToast(msg){
+  let t=document.getElementById("ezzToast");
+  if(!t){t=document.createElement("div");t.id="ezzToast";t.className="ezz-toast";document.body.appendChild(t)}
+  t.textContent=msg;t.classList.add("is-visible");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("is-visible"),2500);
+}
+function openEzzModal({title,text,confirmText="Подтвердить",onConfirm}){
+  let b=document.getElementById("ezzModalBackdrop");
+  if(!b){
+    b=document.createElement("div");b.id="ezzModalBackdrop";b.className="ezz-modal-backdrop";
+    b.innerHTML=`<div class="ezz-modal" role="dialog" aria-modal="true"><h3 class="ezz-modal__title" id="ezzModalTitle"></h3><p class="ezz-modal__text" id="ezzModalText"></p><div class="ezz-modal__actions"><button type="button" class="ezz-btn ezz-btn--ghost" id="ezzModalCancel">Отмена</button><button type="button" class="ezz-btn ezz-btn--danger" id="ezzModalConfirm"></button></div></div>`;
+    document.body.appendChild(b);
+  }
+  document.getElementById("ezzModalTitle").textContent=title;
+  document.getElementById("ezzModalText").textContent=text;
+  const ok=document.getElementById("ezzModalConfirm"),cancel=document.getElementById("ezzModalCancel");
+  ok.textContent=confirmText;
+  const close=()=>b.classList.remove("is-open");
+  cancel.onclick=close;b.onclick=e=>{if(e.target===b)close()};ok.onclick=()=>{close();if(onConfirm)onConfirm()};
+  b.classList.add("is-open");
+}
+
+function go(page){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(page).classList.add("active");document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="favorites")renderFavorites();if(page==="history")renderHistory();if(page==="profile")renderProfile();window.scrollTo(0,0)}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+function card(a){return `<article class="card" onclick="openAnime(${a.id})"><div class="poster"><img src="${a.img}" alt="${a.title}" loading="lazy" onerror="this.style.opacity='.15'"><span class="rating">★ ${a.rating}</span><button class="fav" aria-label="В избранное" onclick="event.stopPropagation();toggleFav(${a.id})">${favorites.includes(a.id)?"♥":"♡"}</button></div><div class="cardbody"><b>${a.title}</b><small>${a.year} · ${a.genre[0]}</small></div></article>`}
+function renderGrid(id,list){document.getElementById(id).innerHTML=list.length?list.map(card).join(""):'<div class="empty" style="grid-column:1/-1">Пока здесь пусто. Загляни в каталог ✨</div>'}
+function renderCatalog(){let q=document.getElementById("search").value.toLowerCase();let list=anime.filter(a=>(genre==="Все"||a.genre.includes(genre))&&(a.title.toLowerCase().includes(q)||a.en.toLowerCase().includes(q)));renderGrid("catalogGrid",list);document.getElementById("count").textContent=list.length+" тайтлов"}
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];set("favorites",favorites);renderCatalog();renderGrid("popular",anime.slice(0,5));if(document.getElementById("favorites").classList.contains("active"))renderFavorites();if(document.getElementById("detail").classList.contains("active"))openAnime(current,false);showToast(favorites.includes(id)?"Добавлено в избранное ♥":"Удалено из избранного")}
+function renderFavorites(){renderGrid("favoritesGrid",anime.filter(a=>favorites.includes(a.id)))}
+function renderHistory(){renderGrid("historyGrid",history.map(id=>anime.find(a=>a.id===id)).filter(Boolean))}
+function askClearHistory(){
+  openEzzModal({
+    title:"Очистить историю?",
+    text:"Список недавно открытых тайтлов и все отметки «Просмотрено» будут сброшены.",
+    confirmText:"Очистить",
+    onConfirm:()=>{
+      history=[];watched={};
+      set("history",history);set("watched_v3",watched);
+      renderHistory();renderProfile();
+      showToast("История и отметки просмотров очищены");
+    }
+  });
+}
+
+function openAnime(id,resetTabs=true){
+  current=id;
+  let a=anime.find(x=>x.id===id);
+  if(resetTabs){
+    activeTab=(a.seasons&&a.seasons.length)?"seasons":"movies";
+    activeSeason=0;
+  }
+  history=[id,...history.filter(x=>x!==id)].slice(0,30);
+  set("history",history);
+  const epsCount=totalEps(a),movCount=(a.movies||[]).length;
+  const statsParts=[`★ ${a.rating}`,a.year];
+  if(epsCount)statsParts.push(`${epsCount} эп.`);
+  if(movCount)statsParts.push(`${movCount} фил.`);
+  statsParts.push(a.status);
+
+  document.getElementById("detailContent").innerHTML=`
+    <div class="detail">
+      <img src="${a.img}" alt="${a.title}">
+      <div>
+        <div class="eyebrow">${a.en}</div>
+        <h1>${a.title}</h1>
+        <p>${statsParts.join(" · ")}</p>
+        <div>${a.genre.map(g=>`<span class="pill">${g}</span>`).join("")}</div>
+        <p>${a.desc}</p>
+        <button class="primary" onclick="toggleFav(${a.id})">${favorites.includes(a.id)?"♥ В избранном":"♡ В избранное"}</button>
+      </div>
+    </div>
+    <div class="box" id="mediaBox">${renderMediaSection(a)}</div>
+    <div class="box">
+      <h3>Комментарии</h3>
+      <p class="muted">Комментарии сохраняются на этом устройстве.</p>
+      <div class="formrow"><input id="commentName" class="field" placeholder="Твоё имя" value="${get("name","Аноним")}"></div>
+      <textarea id="commentText" class="field" rows="3" placeholder="Поделись впечатлениями..."></textarea>
+      <button class="primary" style="margin-top:9px" onclick="addComment(${a.id})">Отправить</button>
+      <div id="comments">${renderComments(a.id)}</div>
+    </div>`;
+  go("detail");
+}
+
+function renderMediaSection(a){
+  const hasSeasons=a.seasons&&a.seasons.length>0;
+  const hasMovies=a.movies&&a.movies.length>0;
+  const wList=watched[a.id]||[];
+
+  let html=`<div class="tabs-row">`;
+  if(hasSeasons) html+=`<button class="tab-btn ${activeTab==="seasons"?"active":""}" onclick="switchMediaTab('seasons')">Сезоны и серии (${a.seasons.length})</button>`;
+  if(hasMovies) html+=`<button class="tab-btn ${activeTab==="movies"?"active":""}" onclick="switchMediaTab('movies')">Фильмы (${a.movies.length})</button>`;
+  html+=`</div>`;
+
+  if(activeTab==="seasons"&&hasSeasons){
+    if(activeSeason>=a.seasons.length)activeSeason=0;
+    const s=a.seasons[activeSeason];
+    if(a.seasons.length>1){
+      html+=`<div class="tabs-row">${a.seasons.map((item,idx)=>`<button class="chip ${idx===activeSeason?"active":""}" onclick="switchSeason(${idx})">${item.name}</button>`).join("")}</div>`;
+    }
+    const doneInSeason=Array.from({length:s.episodes},(_,i)=>`s${activeSeason+1}-e${i+1}`).filter(k=>wList.includes(k)).length;
+    const pct=s.episodes?Math.round(doneInSeason/s.episodes*100):0;
+    html+=`<div class="season-meta"><span>${s.name} · ${s.episodes} эп.</span><span>Просмотрено: <b>${doneInSeason} / ${s.episodes}</b> (${pct}%)</span></div>`;
+    html+=`<div class="progress-bar"><span style="width:${pct}%"></span></div>`;
+    html+=`<div>${Array.from({length:s.episodes},(_,i)=>{
+      const key=`s${activeSeason+1}-e${i+1}`,isW=wList.includes(key);
+      return `<button class="episode ${isW?"watched":""}" onclick="toggleMediaItem(${a.id},'${key}','${s.name}, серия ${i+1}')">${isW?"✓ ":""}Серия ${i+1}</button>`;
+    }).join("")}</div>`;
+  }else if(hasMovies){
+    const doneMov=a.movies.filter((_,i)=>wList.includes(`m${i+1}`)).length;
+    html+=`<div class="season-meta"><span>Фильмы и спецвыпуски</span><span>Просмотрено: <b>${doneMov} / ${a.movies.length}</b></span></div>`;
+    html+=`<div>${a.movies.map((m,i)=>{
+      const key=`m${i+1}`,isW=wList.includes(key);
+      return `<button class="episode movie ${isW?"watched":""}" onclick="toggleMediaItem(${a.id},'${key}','Фильм: ${m.title.replace(/'/g,"")}')"><span>${isW?"✓ ":"🎬 "}${m.title} (${m.year})</span><span class="muted">${isW?"Просмотрено":"Отметить"}</span></button>`;
+    }).join("")}</div>`;
+  }
+  return html;
+}
+
+function switchMediaTab(tab){activeTab=tab;document.getElementById("mediaBox").innerHTML=renderMediaSection(anime.find(x=>x.id===current))}
+function switchSeason(idx){activeSeason=idx;document.getElementById("mediaBox").innerHTML=renderMediaSection(anime.find(x=>x.id===current))}
+function toggleMediaItem(id,key,label){
+  watched[id]=watched[id]||[];
+  const idx=watched[id].indexOf(key);
+  if(idx>=0){watched[id].splice(idx,1);showToast("Отметка снята: "+label)}
+  else{watched[id].push(key);showToast("Просмотрено: "+label)}
+  set("watched_v3",watched);
+  document.getElementById("mediaBox").innerHTML=renderMediaSection(anime.find(x=>x.id===id));
+}
+
+function renderComments(id){return get("comments",{})[id]?.map(c=>`<div class="comment"><strong>${escapeHtml(c.name)}</strong><p>${escapeHtml(c.text)}</p></div>`).join("")||'<p class="muted">Пока нет комментариев. Будь первым!</p>'}
+function addComment(id){let text=document.getElementById("commentText").value.trim(),name=document.getElementById("commentName").value.trim()||"Аноним";if(!text)return showToast("Сначала напиши комментарий");let all=get("comments",{});all[id]=all[id]||[];all[id].unshift({name,text});set("comments",all);document.getElementById("comments").innerHTML=renderComments(id);document.getElementById("commentText").value="";showToast("Комментарий добавлен")}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderProfile(){document.getElementById("username").value=get("name","");document.getElementById("savedName").textContent=get("name")?"Привет, "+get("name")+"!":"Имя ещё не задано.";document.getElementById("favCount").textContent=favorites.length;document.getElementById("histCount").textContent=history.length}
+function saveName(){set("name",document.getElementById("username").value.trim());renderProfile();showToast("Имя сохранено")}
+const genres=["Все",...new Set(anime.flatMap(a=>a.genre))];document.getElementById("filters").innerHTML=genres.map(g=>`<button class="chip ${g==="Все"?"active":""}" onclick="setGenre('${g}',this)">${g}</button>`).join("");
+function setGenre(g,b){genre=g;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderCatalog()}
+document.getElementById("search").addEventListener("input",renderCatalog);
+renderGrid("popular",anime.slice(0,5));renderCatalog();
+</script>
 </body></html>
